@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML ASSESSMENT; LAURA BINFA</title>
+</head>
+<h1>INS205 ASSESSMENT</h1>
+<body>
+    <section>
+        <p> <strong>Full Name:</strong> Laura Binfa</p>
+        <p> <strong>Department:</strong> Computer science</p>
+        <p> <strong>Matriculation Number:</strong> UJ/2024/NS/0298</p>
+        <p>Level : 200 Level</p>
+
+    </section>
+    <section>
+     <p> The following page is a static webpage using HTML and CSS 
+        which shows the description of myself and certain details required.  This static 
+        webpage also consists of a section in which i can be contacted directly via email.
+        This assessment is related to the course INS205 which gives us a hands-on experience in the course.
+     </p>
+    </section>
+    <section id="contact">
+       <h2>Contact Me</h2>
+       <p>You can contact me via email : </p>
+       <a href="mailto:2024NS0298@unijos.edu.ng" id="send-btn" class="email-button"> Send Email</a>
+    </section>
+
+<!--This is the styling for the email button and heading-->
+<style>
+    .email-button{
+        display: inline-block;
+        padding: 10px 20px ;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    h1{
+       text-align: center;
+    }
+</style>
+
+<script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2024/NS/0298"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+ /* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+</body>
+</html>
